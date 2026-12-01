@@ -1,6 +1,9 @@
 using CampusLink.Data;
 using Microsoft.EntityFrameworkCore;
 
+// Allow non-UTC / Unspecified DateTime values in PostgreSQL
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
