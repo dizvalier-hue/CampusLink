@@ -1,13 +1,11 @@
-﻿FROM ://microsoft.com AS build
+FROM ://microsoft.com AS build
 WORKDIR /src
 
-# Copy csproj from the inner CampusLink folder and restore
-COPY ["CampusLink/CampusLink.csproj", "CampusLink/"]
-RUN dotnet restore "CampusLink/CampusLink.csproj"
+COPY ["CampusLink.csproj", "./"]
+RUN dotnet restore "CampusLink.csproj"
 
-# Copy everything else and publish
 COPY . .
-RUN dotnet publish "CampusLink/CampusLink.csproj" -c Release -o /app/publish
+RUN dotnet publish "CampusLink.csproj" -c Release -o /app/publish
 
 FROM ://microsoft.com AS final
 WORKDIR /app
