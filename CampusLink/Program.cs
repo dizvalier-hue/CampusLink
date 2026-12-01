@@ -14,8 +14,10 @@ string connectionString;
 if (!string.IsNullOrEmpty(databaseUrl))
 {
     var uri = new Uri(databaseUrl);
-    var userInfo = uri.UserInfo.Split(':');
-    connectionString = $"Host={uri.Host};Port={uri.Port};Database={uri.AbsolutePath.TrimStart('/')};Username={userInfo};Password={userInfo};SSL Mode=Require;Trust Server Certificate=true";
+    var colonIndex = uri.UserInfo.IndexOf(':');
+    var username = uri.UserInfo.Substring(0, colonIndex);
+    var password = uri.UserInfo.Substring(colonIndex + 1);
+    connectionString = $"Host={uri.Host};Port={uri.Port};Database={uri.AbsolutePath.TrimStart('/')};Username={username};Password={password};SSL Mode=Require;Trust Server Certificate=true";
 }
 else
 {
